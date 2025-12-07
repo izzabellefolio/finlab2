@@ -1,0 +1,111 @@
+<div class="container mt-5 mb-5"> 
+ <div class="row mb-4"> 
+ <div class="col-lg-10 offset-lg-1"> 
+ <h1 class="text-center mb-2 text-black fw-bold">{{ title() }}</h1> 
+ <hr class="text-muted"> 
+ </div> 
+ </div> 
+ <!-- Add Patient Area --> 
+ <div class="row mb-4"> 
+ <div class="col-lg-10 offset-lg-1"> 
+ <div class="card shadow-lg border-0"> 
+ <div class="card-header bg-black text-white"> 
+ <h5 class="card-title mb-0">Add Patient</h5> 
+ </div> 
+ <div class="card-body"> 
+ <div class="row g-3"> 
+ <div class="col-md-4"> 
+ <label class="form-label fw-semibold">Date</label> 
+ <input type="text" class="form-control" placeholder="MM/DD/YYYY"  [value]="date()" (input)="date.set($any($event.target).value)"> 
+ </div> 
+ <div class="col-md-4"> 
+ <label class="form-label fw-semibold">Name</label> 
+ <input type="text" class="form-control" placeholder="Patient Name"  [value]="patientName()" 
+(input)="patientName.set($any($event.target).value)"> 
+ </div> 
+ <div class="col-md-4"> 
+ <label class="form-label fw-semibold">Age</label> 
+ <input type="number" class="form-control" placeholder="Age"  [value]="patientAge()" 
+(input)="patientAge.set($any($event.target).value)"> 
+ </div>
+ <div class="col-md-4"> 
+ <label class="form-label fw-semibold">Gender</label> 
+ <input type="text" class="form-control" placeholder="M/F"  [value]="patientGender()" 
+(input)="patientGender.set($any($event.target).value)"> 
+ </div> 
+ <div class="col-md-4"> 
+ <label class="form-label fw-semibold">Diagnosis</label> 
+ <input type="text" class="form-control" placeholder="Sickness Diagnosed"  [value]="sicknessDiagnosed()" 
+(input)="sicknessDiagnosed.set($any($event.target).value)"> 
+ </div> 
+ <div class="col-md-4"> 
+ <label class="form-label fw-semibold">Treatment</label> 
+ <input type="text" class="form-control" placeholder="Treatment Provided"  [value]="treatmentProvided()" 
+(input)="treatmentProvided.set($any($event.target).value)"> 
+ </div> 
+ <div class="col-md-12"> 
+ <label class="form-label fw-semibold">Attending Physician</label> 
+ <input type="text" class="form-control" placeholder="Physician Name"  [value]="physician()" 
+(input)="physician.set($any($event.target).value)"> 
+ </div> 
+ </div> 
+ <div class="text-end mt-4"> 
+ <button class="btn btn-warning btn-lg text-black" (click)="addP()"><i class="bi bi-plus"></i> Add Patient</button> 
+ </div> 
+ </div> 
+ </div> 
+ </div> 
+ <!-- Patient List Area --> 
+ <div class="row mt-4"> 
+ <div class="col-lg-10 offset-lg-1"> 
+ <div *ngFor="let patient of daily_service_records" class="card mb-3 shadow border-0 border-start border-4 border-warning"> 
+ <div class="card-body"> 
+ <div class="row g-3"> 
+ <div class="col-md-2"> 
+ <label class="form-label small text-muted">Date</label> 
+ <input class="form-control form-control-sm" [value]="patient.date" 
+ (input)="patient.date = $any($event.target).value"> 
+ </div> 
+ <div class="col-md-2"> 
+ <label class="form-label small text-muted">Name</label> 
+ <input class="form-control form-control-sm" [value]="patient.name" 
+ (input)="patient.name = $any($event.target).value"> 
+ </div> 
+ <div class="col-md-1"> 
+ <label class="form-label small text-muted">Age</label> 
+ <input class="form-control form-control-sm" [value]="patient.age" 
+ (input)="patient.age = $any($event.target).value"> 
+ </div> 
+ <div class="col-md-2"> 
+ <label class="form-label small text-muted">Gender</label> 
+ <input class="form-control form-control-sm" [value]="patient.gender" 
+ (input)="patient.gender = $any($event.target).value"> 
+ </div> 
+ <div class="col-md-2"> 
+ <label class="form-label small text-muted">Diagnosis</label> 
+ <input class="form-control form-control-sm" [value]="patient.sickD" 
+ (input)="patient.sickD = $any($event.target).value"> 
+ </div> 
+ <div class="col-md-3"> 
+ <label class="form-label small text-muted">Treatment</label> 
+ <input class="form-control form-control-sm" [value]="patient.treatP" 
+ (input)="patient.treatP = $any($event.target).value"> 
+ </div> 
+ <div class="col-md-2"> 
+ <label class="form-label small text-muted">Physician</label> 
+ <input class="form-control form-control-sm" [value]="patient.physician" 
+ (input)="patient.physician = $any($event.target).value"> 
+ </div> 
+ </div> 
+ <div class="mt-3 d-flex gap-2"> 
+ <button class="btn btn-success btn-sm" 
+ (click)="updateP(patient.id, patient.date, patient.name, patient.age, patient.gender, patient.sickD, patient.treatP, patient.physician)">Update
+ </button> 
+ <button class="btn btn-danger btn-sm" 
+ (click)="deleteP(patient.id)">Delete
+ </button> 
+ </div> 
+ </div> 
+ </div> 
+ </div> 
+</div>
